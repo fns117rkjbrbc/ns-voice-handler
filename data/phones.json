@@ -8611,6 +8611,11 @@
     "mp3_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/16513427898.mp3",
     "press1_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/pergbp/p1_16513427898.mp3"
   },
+  "16562132188": {
+    "brand": "CITE",
+    "city": "CHB citations verification line (clearwayhomebuyers.com)",
+    "mode": "record_only"
+  },
   "16562204060": {
     "action": "https://nearstrategy.app.n8n.cloud/webhook/smssc-calls?brand=SMSSC",
     "brand": "SMSSC",

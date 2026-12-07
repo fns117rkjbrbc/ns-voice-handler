@@ -107,6 +107,17 @@ function dialResponse({ play, forward, action }) {
 </Response>`;
 }
 
+// Citation verification lines (entry.mode === "record_only", added 2026-12-07):
+// answer and record so a listing site's spoken verification code can be read
+// from the recording. Never forwards, no greeting, no press-1.
+function recordOnlyResponse() {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Record maxLength="180" timeout="20" playBeep="false" finishOnKey="" trim="do-not-trim"/>
+  <Hangup/>
+</Response>`;
+}
+
 // ALB IVR: greeting → press-1 → retry press-1 → hangup if no input.
 // SignalWire passes To/Called through to the Gather action URL so the
 // digit handler can resolve the brand's forward number from phones.json.
@@ -144,7 +155,10 @@ export default async function handler(req, res) {
   const greetingOnlyBrands = new Set([]);
   const press1 = entry?.press1_url || BRAND_PRESS1[brand] || "";
   let xml;
-  if (greetingOnlyBrands.has(brand)) {
+  if (entry?.mode === "record_only") {
+    // Citation verification line: record only, checked before every brand rule.
+    xml = recordOnlyResponse();
+  } else if (greetingOnlyBrands.has(brand)) {
     xml = greetingOnlyResponse({ play });
   } else if (press1) {
     // Press-1 spam filter in front of the Dial (ALB, and any brand once it has a prompt).
