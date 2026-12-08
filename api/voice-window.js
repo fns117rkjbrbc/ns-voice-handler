@@ -29,9 +29,7 @@ export default async function handler(req, res) {
   const xml = open
     ? `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  ${digits ? `<Play digits="w${digits}"/>
-  <Pause length="8"/>
-  <Play digits="w${digits}"/>` : ""}
+  ${digits ? `<Play digits="w${digits.split("").join("w")}"/>` : ""}
   <Record maxLength="40" timeout="10" playBeep="false" finishOnKey="" trim="do-not-trim"/>
   <Hangup/>
 </Response>`

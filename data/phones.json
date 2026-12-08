@@ -6535,7 +6535,7 @@
     "press1_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/pergbp/p1_15167514042.mp3",
     "record_until": "2026-12-08T17:21:21Z",
     "window_keypad": true,
-    "window_keypad_wait": 9
+    "window_keypad_wait": 10
   },
   "15167569099": {
     "action": "https://nearstrategy.app.n8n.cloud/webhook/smhf-calls?market=long-island",
