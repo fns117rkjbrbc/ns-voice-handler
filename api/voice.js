@@ -159,7 +159,15 @@ export default async function handler(req, res) {
   // makes a listing number record calls so a directory's verification call can be read.
   // It reverts on its own once the time passes; a bad or past date changes nothing.
   const recordWindow = entry?.record_until && Date.now() < Date.parse(entry.record_until);
-  if (entry?.mode === "record_only" || recordWindow) {
+  if (recordWindow && entry?.window_keypad) {
+    // Keypad sites (Data Axle): wait out their prompt, then key in the code (api/voice-window.js).
+    const wait = Math.min(Math.max(Number(entry.window_keypad_wait) || 7, 1), 20);
+    xml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="${wait}"/>
+  <Redirect method="POST">https://ns-voice-handler.vercel.app/api/voice-window?n=${key}</Redirect>
+</Response>`;
+  } else if (entry?.mode === "record_only" || recordWindow) {
     // Citation verification line: record only, checked before every brand rule.
     xml = recordOnlyResponse();
   } else if (greetingOnlyBrands.has(brand)) {
