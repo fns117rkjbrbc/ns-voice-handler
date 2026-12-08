@@ -6532,7 +6532,9 @@
     "city": "Hempstead",
     "forward": "+18337942105",
     "mp3_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/15167514042.mp3",
-    "press1_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/pergbp/p1_15167514042.mp3"
+    "press1_url": "https://pub-ea83f771b0e5402ab21e46c842f82083.r2.dev/greetings/pergbp/p1_15167514042.mp3",
+    "record_until": "2026-12-08T17:31:31Z",
+    "window_forward": "+15123257186"
   },
   "15167569099": {
     "action": "https://nearstrategy.app.n8n.cloud/webhook/smhf-calls?market=long-island",
