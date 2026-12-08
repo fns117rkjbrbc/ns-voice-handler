@@ -155,7 +155,11 @@ export default async function handler(req, res) {
   const greetingOnlyBrands = new Set([]);
   const press1 = entry?.press1_url || BRAND_PRESS1[brand] || "";
   let xml;
-  if (entry?.mode === "record_only") {
+  // Timed record window (Fred 2026-12-08): entry.record_until (ISO time, at most 15 min ahead)
+  // makes a listing number record calls so a directory's verification call can be read.
+  // It reverts on its own once the time passes; a bad or past date changes nothing.
+  const recordWindow = entry?.record_until && Date.now() < Date.parse(entry.record_until);
+  if (entry?.mode === "record_only" || recordWindow) {
     // Citation verification line: record only, checked before every brand rule.
     xml = recordOnlyResponse();
   } else if (greetingOnlyBrands.has(brand)) {
