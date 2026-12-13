@@ -58,6 +58,15 @@ const NOT_CONNECTED_BRANDS = {
 };
 
 const DIGIT_HANDLER_URL = "https://ns-voice-handler.vercel.app/api/voice-digit";
+
+// Callers a brand never answers (Fred, 2026-12-12). Exact numbers only; the call is rejected before it is
+// answered, so nothing plays and nothing is forwarded.
+// ALB: 650-204-1111 is an automated caller that says it is Google Maps checking business hours. It rang 183 ALB
+// listing numbers 382 times between 11/5 and 12/12/2026 and got through the press-1 gate to the phone assistant.
+// Kept per brand on purpose: brands still waiting on Google phone verification must answer every caller.
+const BLOCKED_CALLERS = {
+  ALB: new Set(["+16502041111"]),
+};
 const GATHER_TIMEOUT_SEC = 5;
 
 function xmlEscape(s) {
@@ -154,12 +163,20 @@ export default async function handler(req, res) {
 
   const greetingOnlyBrands = new Set([]);
   const press1 = entry?.press1_url || BRAND_PRESS1[brand] || "";
+  const from = normalizeE164(body.From || body.from || query.From || query.from || "");
+  const blocked = !!from && !!BLOCKED_CALLERS[brand] && BLOCKED_CALLERS[brand].has(from);
   let xml;
   // Timed record window (Fred 2026-12-08): entry.record_until (ISO time, at most 15 min ahead)
   // makes a listing number record calls so a directory's verification call can be read.
   // It reverts on its own once the time passes; a bad or past date changes nothing.
   const recordWindow = entry?.record_until && Date.now() < Date.parse(entry.record_until);
-  if (recordWindow && entry?.window_forward) {
+  if (blocked) {
+    // Blocked caller for this brand: reject without answering.
+    xml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Reject/>
+</Response>`;
+  } else if (recordWindow && entry?.window_forward) {
     // Ring a person directly (no greeting, no press-1) so they can key in a code by hand.
     xml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
@@ -195,5 +212,6 @@ export default async function handler(req, res) {
   res.setHeader("X-NS-Phone-Key", key || "unknown");
   res.setHeader("X-NS-Brand", brand || "unknown");
   res.setHeader("X-NS-Has-Greeting", play ? "1" : "0");
+  res.setHeader("X-NS-Blocked", blocked ? "1" : "0");
   res.status(200).send(xml);
 }
