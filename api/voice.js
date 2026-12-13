@@ -59,13 +59,13 @@ const NOT_CONNECTED_BRANDS = {
 
 const DIGIT_HANDLER_URL = "https://ns-voice-handler.vercel.app/api/voice-digit";
 
-// Callers a brand never answers (Fred, 2026-12-12). Exact numbers only; the call is rejected before it is
-// answered, so nothing plays and nothing is forwarded.
-// ALB: 650-204-1111 is an automated caller that says it is Google Maps checking business hours. It rang 183 ALB
-// listing numbers 382 times between 11/5 and 12/12/2026 and got through the press-1 gate to the phone assistant.
-// Kept per brand on purpose: brands still waiting on Google phone verification must answer every caller.
+// Callers a brand never answers. Exact numbers only; a match is rejected before the call is answered, so nothing
+// plays and nothing is forwarded. Kept per brand on purpose: brands still waiting on Google phone verification
+// must answer every caller.
+// NEVER add 650-204-1111 here: it is Google's own line for checking a listing's hours, name and address
+// (Fred, 2026-12-13). It was blocked for ALB for one day (12/12) by mistake and unblocked.
 const BLOCKED_CALLERS = {
-  ALB: new Set(["+16502041111"]),
+  ALB: new Set([]),
 };
 const GATHER_TIMEOUT_SEC = 5;
 
