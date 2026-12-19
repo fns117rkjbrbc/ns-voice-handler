@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       const r = await fetch(`${CODE_BASE}${n}.txt?t=${Date.now()}`, { cache: "no-store" });
       if (r.ok) {
         const t = (await r.text()).trim();
-        if (/^[0-9*#]{1,16}$/.test(t)) digits = t;
+        if (/^[0-9*#]{1,16}$/.test(t)) digits = t.endsWith("#") ? t : t + "#"; // Data Axle wants the code then # (12/19)
       }
     } catch {
       // no code file: record only

@@ -184,7 +184,7 @@ export default async function handler(req, res) {
 </Response>`;
   } else if (recordWindow && entry?.window_keypad) {
     // Keypad sites (Data Axle): wait out their prompt, then key in the code (api/voice-window.js).
-    const wait = Math.min(Math.max(Number(entry.window_keypad_wait) || 7, 1), 20);
+    const wait = Math.min(Math.max(Number(entry.window_keypad_wait) || 12, 1), 20); // 12 s: Data Axle's greeting runs past 7 s (12/19)
     xml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
   <Pause length="${wait}"/>
